@@ -1,0 +1,457 @@
+.coordinate-system {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.system-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.btn-back {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.system-header h2 {
+  color: white;
+  font-size: 2.4rem;
+  margin: 0;
+  flex: 1;
+  min-width: 300px;
+}
+
+.header-info {
+  display: flex;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.header-info span {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.system-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  gap: 20px;
+  min-height: 70vh;
+}
+
+.control-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.section-navigation, .operation-selector, .display-controls, .canvas-actions {
+  margin-bottom: 30px;
+}
+
+.section-navigation h4 {
+  color: #2c3e50;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.section-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-btn {
+  background: #ecf0f1;
+  color: #2c3e50;
+  border: 2px solid #bdc3c7;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.section-btn:hover {
+  background: #d5dbdb;
+  transform: translateY(-2px);
+}
+
+.section-btn.active {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  color: white;
+  border-color: #3498db;
+  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+.operation-selector h4, .display-controls h4 {
+  color: #2c3e50;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.operation-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.operation-btn {
+  background: #ecf0f1;
+  color: #2c3e50;
+  border: 2px solid #bdc3c7;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.operation-btn:hover {
+  background: #d5dbdb;
+  transform: translateY(-2px);
+}
+
+.operation-btn.active {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  color: white;
+  border-color: #3498db;
+  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+.control-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.control-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #555;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.control-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #3498db;
+}
+
+.scale-control {
+  margin-top: 15px;
+}
+
+.scale-control label {
+  display: block;
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.scale-control input[type="range"] {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #ecf0f1;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.scale-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #3498db;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+}
+
+.canvas-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-clear, .btn-complete {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-clear {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+.btn-clear:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+}
+
+.btn-complete {
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  color: white;
+  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+.btn-complete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+}
+
+.canvas-container {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.coordinate-canvas {
+  width: 100%;
+  height: 500px;
+  border: 2px solid #ecf0f1;
+  border-radius: 10px;
+  background: white;
+  cursor: crosshair;
+}
+
+.canvas-instructions {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  background: rgba(52, 152, 219, 0.9);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.info-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.points-info, .vectors-info, .selected-point-info {
+  margin-bottom: 25px;
+}
+
+.points-info h4, .vectors-info h4, .selected-point-info h4 {
+  color: #2c3e50;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+  border-bottom: 2px solid #ecf0f1;
+  padding-bottom: 8px;
+}
+
+.points-list, .vectors-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.point-item, .vector-item {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 3px solid #3498db;
+}
+
+.point-item:hover, .vector-item:hover {
+  background: #e9ecef;
+  transform: translateX(5px);
+}
+
+.point-item.selected {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border-left-color: #e74c3c;
+}
+
+.point-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.point-coords {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.point-index {
+  background: rgba(52, 152, 219, 0.2);
+  color: #2c3e50;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.point-item.selected .point-index {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.vector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.vector-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #2c3e50;
+}
+
+.vector-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.vector-details {
+  font-size: 0.8rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.vector-details p {
+  margin: 4px 0;
+}
+
+.selected-point-info {
+  background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid #28a745;
+}
+
+.selected-point-info h4 {
+  color: #155724;
+  border-bottom-color: #28a745;
+}
+
+.point-details p {
+  color: #155724;
+  font-size: 0.9rem;
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.point-details strong {
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .system-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .control-panel, .info-panel {
+    order: 2;
+  }
+  
+  .canvas-container {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .system-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .system-header h2 {
+    font-size: 2rem;
+  }
+  
+  .header-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .coordinate-canvas {
+    height: 400px;
+  }
+  
+  .canvas-instructions {
+    position: static;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  
+  .operation-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .operation-btn {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+}

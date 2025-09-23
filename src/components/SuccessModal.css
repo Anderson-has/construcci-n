@@ -1,0 +1,213 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: slideInUp 0.4s ease-out;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-animation {
+  margin-bottom: 30px;
+}
+
+.checkmark {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.checkmark-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4caf50, #8bc34a);
+  position: relative;
+  animation: scaleIn 0.6s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.checkmark-stem {
+  position: absolute;
+  width: 3px;
+  height: 25px;
+  background-color: white;
+  left: 35px;
+  top: 45px;
+  transform: rotate(45deg);
+  animation: drawStem 0.4s ease-out 0.3s both;
+}
+
+.checkmark-kick {
+  position: absolute;
+  width: 3px;
+  height: 15px;
+  background-color: white;
+  left: 30px;
+  top: 50px;
+  transform: rotate(-45deg);
+  animation: drawKick 0.4s ease-out 0.5s both;
+}
+
+@keyframes drawStem {
+  from {
+    height: 0;
+  }
+  to {
+    height: 25px;
+  }
+}
+
+@keyframes drawKick {
+  from {
+    width: 0;
+  }
+  to {
+    width: 15px;
+  }
+}
+
+.modal-content h2 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.success-details {
+  margin-bottom: 30px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.success-details p {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.continue-button {
+  background: linear-gradient(135deg, #ff6b6b, #ffa500);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.continue-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+.celebration-emojis {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.celebration-emojis .emoji {
+  font-size: 2rem;
+  animation: bounce 2s infinite;
+}
+
+.celebration-emojis .emoji:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.celebration-emojis .emoji:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.celebration-emojis .emoji:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.celebration-emojis .emoji:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.celebration-emojis .emoji:nth-child(5) {
+  animation-delay: 0.8s;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 30px 20px;
+    margin: 20px;
+  }
+  
+  .modal-content h2 {
+    font-size: 1.5rem;
+  }
+  
+  .success-details p {
+    font-size: 1rem;
+  }
+  
+  .celebration-emojis .emoji {
+    font-size: 1.5rem;
+  }
+}
