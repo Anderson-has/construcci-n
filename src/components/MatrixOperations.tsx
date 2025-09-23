@@ -162,7 +162,8 @@ const MatrixOperations: React.FC<MatrixOperationsProps> = ({ onComplete, onBack 
           break;
       }
     } catch (error) {
-      alert(`Error: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : 'Error desconocido';
+      alert(`Error: ${errorMessage}`);
     }
   };
 

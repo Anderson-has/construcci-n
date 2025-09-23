@@ -42,7 +42,7 @@ const CoordinateSystem: React.FC<CoordinateSystemProps> = ({
   onSelectPoint,
   selectedPoint
 }) => {
-  const [isDrawing, setIsDrawing] = useState(false);
+  // const [isDrawing] = useState(false);
   const [drawingStart, setDrawingStart] = useState<Point | null>(null);
   const [showGrid, setShowGrid] = useState(true);
   const [scale, setScale] = useState(1);
@@ -51,7 +51,7 @@ const CoordinateSystem: React.FC<CoordinateSystemProps> = ({
   const [currentSection, setCurrentSection] = useState<'main' | 'vectors' | 'matrices' | 'lines'>('main');
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c'];
+  // const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c'];
 
   useEffect(() => {
     drawCanvas();
@@ -160,7 +160,7 @@ const CoordinateSystem: React.FC<CoordinateSystemProps> = ({
     });
 
     // Draw vectors
-    vectors.forEach((vector, index) => {
+    vectors.forEach((vector) => {
       const startX = centerX + (vector.start.x * 30 * scale);
       const startY = centerY - (vector.start.y * 30 * scale);
       const endX = centerX + (vector.end.x * 30 * scale);
@@ -253,18 +253,20 @@ const CoordinateSystem: React.FC<CoordinateSystemProps> = ({
     return Math.atan2(dy, dx) * (180 / Math.PI);
   };
 
-  const calculateDistance = (point1: Point, point2: Point): number => {
-    const dx = point2.x - point1.x;
-    const dy = point2.y - point1.y;
-    return Math.sqrt(dx * dx + dy * dy);
-  };
+  // const calculateDistance = (point1: Point, point2: Point): number => {
+  //   const dx = point2.x - point1.x;
+  //   const dy = point2.y - point1.y;
+  //   return Math.sqrt(dx * dx + dy * dy);
+  // };
 
   if (currentSection === 'vectors') {
     return (
-      <VectorOperations 
-        onComplete={() => setCurrentSection('main')}
-        onBack={() => setCurrentSection('main')}
-      />
+      <div>
+        <button onClick={() => setCurrentSection('main')} className="btn-back">
+          ← Volver
+        </button>
+        <VectorOperations />
+      </div>
     );
   }
 
@@ -442,7 +444,7 @@ const CoordinateSystem: React.FC<CoordinateSystemProps> = ({
           <div className="vectors-info">
             <h4>➡️ Vectores ({vectors.length})</h4>
             <div className="vectors-list">
-              {vectors.map((vector, index) => (
+              {vectors.map((vector) => (
                 <div key={vector.id} className="vector-item">
                   <div className="vector-header">
                     <span className="vector-label">{vector.label}</span>

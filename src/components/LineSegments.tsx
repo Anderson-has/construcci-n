@@ -148,7 +148,7 @@ const LineSegments: React.FC<LineSegmentsProps> = ({ onComplete, onBack }) => {
     }
 
     // Draw line segments
-    lineSegments.forEach((segment, index) => {
+    lineSegments.forEach((segment) => {
       const start2D = project3D(segment.start);
       const end2D = project3D(segment.end);
 
@@ -240,10 +240,15 @@ const LineSegments: React.FC<LineSegmentsProps> = ({ onComplete, onBack }) => {
 
   if (currentStep === 'dependency') {
     return (
-      <VectorDependency 
-        onComplete={() => setCurrentStep('orthonormalization')}
-        onBack={() => setCurrentStep('intro')}
-      />
+      <div>
+        <button onClick={() => setCurrentStep('intro')} className="btn-back">
+          ← Volver
+        </button>
+        <button onClick={() => setCurrentStep('orthonormalization')} className="btn-primary">
+          Continuar →
+        </button>
+        <VectorDependency />
+      </div>
     );
   }
 

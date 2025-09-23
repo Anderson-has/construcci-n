@@ -27,9 +27,8 @@ const CartesianPlane: React.FC<CartesianPlaneProps> = ({ onComplete }) => {
   const [points, setPoints] = useState<Point[]>([]);
   const [vectors, setVectors] = useState<Vector[]>([]);
   const [selectedPoint, setSelectedPoint] = useState<Point | null>(null);
-  const [isDrawing, setIsDrawing] = useState(false);
-  const [showGrid, setShowGrid] = useState(true);
-  const [scale, setScale] = useState(1);
+  const [showGrid] = useState(true);
+  const [scale] = useState(1);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c'];
@@ -120,7 +119,7 @@ const CartesianPlane: React.FC<CartesianPlaneProps> = ({ onComplete }) => {
     }
 
     // Draw points
-    points.forEach((point, index) => {
+    points.forEach((point) => {
       const x = centerX + (point.x * 30 * scale);
       const y = centerY - (point.y * 30 * scale);
       
@@ -139,7 +138,7 @@ const CartesianPlane: React.FC<CartesianPlaneProps> = ({ onComplete }) => {
     });
 
     // Draw vectors
-    vectors.forEach((vector, index) => {
+    vectors.forEach((vector) => {
       const startX = centerX + (vector.start.x * 30 * scale);
       const startY = centerY - (vector.start.y * 30 * scale);
       const endX = centerX + (vector.end.x * 30 * scale);
@@ -183,31 +182,32 @@ const CartesianPlane: React.FC<CartesianPlaneProps> = ({ onComplete }) => {
     });
   };
 
-  const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
-    if (currentStep !== 'coordinates') return;
+  // Función para manejar clics en el canvas (comentada por ahora)
+  // const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
+  //   if (currentStep !== 'coordinates') return;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+  //   const canvas = canvasRef.current;
+  //   if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+  //   const rect = canvas.getBoundingClientRect();
+  //   const x = event.clientX - rect.left;
+  //   const y = event.clientY - rect.top;
     
-    const centerX = canvas.width / 2;
-    const centerY = canvas.height / 2;
+  //   const centerX = canvas.width / 2;
+  //   const centerY = canvas.height / 2;
     
-    const pointX = Math.round((x - centerX) / (30 * scale));
-    const pointY = Math.round((centerY - y) / (30 * scale));
+  //   const pointX = Math.round((x - centerX) / (30 * scale));
+  //   const pointY = Math.round((centerY - y) / (30 * scale));
     
-    const newPoint: Point = {
-      x: pointX,
-      y: pointY,
-      id: `point_${Date.now()}`,
-      label: `(${pointX}, ${pointY})`
-    };
+  //   const newPoint: Point = {
+  //     x: pointX,
+  //     y: pointY,
+  //     id: `point_${Date.now()}`,
+  //     label: `(${pointX}, ${pointY})`
+  //   };
     
-    setPoints([...points, newPoint]);
-  };
+  //   setPoints([...points, newPoint]);
+  // };
 
   const addVector = (start: Point, end: Point) => {
     const newVector: Vector = {

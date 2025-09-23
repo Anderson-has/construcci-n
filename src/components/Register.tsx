@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import SuccessModal from './SuccessModal';
 import './Register.css';
@@ -129,7 +129,12 @@ const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
 
   const isFormValid = () => {
     return Object.values(errors).every(error => !error) && 
-           Object.values(formData).every(value => value.trim() !== '') &&
+           Object.values(formData).every(value => {
+             if (typeof value === 'string') {
+               return value.trim() !== '';
+             }
+             return value !== null && value !== undefined;
+           }) &&
            usernameAvailable === true &&
            passwordStrength >= 3;
   };
@@ -141,7 +146,8 @@ const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
     // Validar todos los campos
     const newErrors: FormErrors = {};
     Object.keys(formData).forEach(key => {
-      const error = validateField(key, formData[key as keyof typeof formData]);
+      const value = formData[key as keyof typeof formData];
+      const error = validateField(key, typeof value === 'string' ? value : value.toString());
       if (error) newErrors[key as keyof FormErrors] = error;
     });
     
