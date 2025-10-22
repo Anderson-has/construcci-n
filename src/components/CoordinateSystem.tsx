@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import VectorOperations from './VectorOperations';
+import VectorOperationsNew from './VectorOperationsNew';
 import MatrixOperations from './MatrixOperations';
 import LineSegments from './LineSegments';
 import './CoordinateSystem.css';
@@ -265,7 +265,7 @@ const CoordinateSystem: React.FC<CoordinateSystemProps> = ({
         <button onClick={() => setCurrentSection('main')} className="btn-back">
           ← Volver
         </button>
-        <VectorOperations />
+        <VectorOperationsNew onBack={() => setCurrentSection('main')} />
       </div>
     );
   }

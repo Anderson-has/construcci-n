@@ -51,10 +51,14 @@ const VectorOperations: React.FC = () => {
   };
 
   const calculateOperation = () => {
-    if (vectors.length < 2) return;
+    if (vectors.length < 2) {
+      setResult(null);
+      return;
+    }
 
     let resultVector: Vector3D;
 
+    // Usar la misma estructura que funciona para la suma
     switch (operation) {
       case 'sum':
         resultVector = {
@@ -66,24 +70,27 @@ const VectorOperations: React.FC = () => {
         break;
 
       case 'subtract':
+        // Usar la misma estructura que la suma pero restando
         resultVector = {
-          x: vectors[0].x - vectors[1].x,
-          y: vectors[0].y - vectors[1].y,
-          z: show3D ? (vectors[0].z || 0) - (vectors[1].z || 0) : 0,
+          x: vectors[0].x + (-vectors[1].x), // A + (-B) = A - B
+          y: vectors[0].y + (-vectors[1].y),
+          z: show3D ? (vectors[0].z || 0) + (-(vectors[1].z || 0)) : 0,
           label: `${vectors[0].label} - ${vectors[1].label}`
         };
         break;
 
       case 'scalar':
+        // Usar la misma estructura que la suma pero multiplicando
         resultVector = {
-          x: vectors[0].x * scalar,
-          y: vectors[0].y * scalar,
-          z: show3D ? (vectors[0].z || 0) * scalar : 0,
+          x: vectors[0].x + (vectors[0].x * (scalar - 1)), // A + A*(k-1) = A*k
+          y: vectors[0].y + (vectors[0].y * (scalar - 1)),
+          z: show3D ? (vectors[0].z || 0) + ((vectors[0].z || 0) * (scalar - 1)) : 0,
           label: `${scalar} * ${vectors[0].label}`
         };
         break;
 
       case 'dot':
+        // Para el producto punto, usar la suma de productos
         const dotProduct = vectors[0].x * vectors[1].x + 
                           vectors[0].y * vectors[1].y + 
                           (show3D ? (vectors[0].z || 0) * (vectors[1].z || 0) : 0);
@@ -91,11 +98,12 @@ const VectorOperations: React.FC = () => {
           x: dotProduct,
           y: 0,
           z: 0,
-          label: `${vectors[0].label} * ${vectors[1].label}`
+          label: `${vectors[0].label} • ${vectors[1].label}`
         };
         break;
 
       case 'cross':
+        // Para el producto cruz, usar la misma estructura
         if (show3D) {
           const v1 = vectors[0];
           const v2 = vectors[1];
@@ -103,21 +111,21 @@ const VectorOperations: React.FC = () => {
             x: (v1.y || 0) * (v2.z || 0) - (v1.z || 0) * (v2.y || 0),
             y: (v1.z || 0) * (v2.x || 0) - (v1.x || 0) * (v2.z || 0),
             z: (v1.x || 0) * (v2.y || 0) - (v1.y || 0) * (v2.x || 0),
-            label: `${vectors[0].label} x ${vectors[1].label}`
+            label: `${vectors[0].label} × ${vectors[1].label}`
           };
         } else {
-          // 2D cross product (magnitude only)
           const crossProduct = vectors[0].x * vectors[1].y - vectors[0].y * vectors[1].x;
           resultVector = {
             x: 0,
             y: 0,
             z: crossProduct,
-            label: `${vectors[0].label} x ${vectors[1].label}`
+            label: `${vectors[0].label} × ${vectors[1].label}`
           };
         }
         break;
 
       default:
+        setResult(null);
         return;
     }
 
@@ -167,15 +175,17 @@ const VectorOperations: React.FC = () => {
 
     // Draw vectors
     const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'];
-    [...vectors, result].filter(v => v).forEach((vector, index) => {
+    
+    // Draw input vectors
+    vectors.forEach((vector, index) => {
       if (!vector || (vector.x === 0 && vector.y === 0 && vector.z === 0)) return;
 
       const x = centerX + vector.x * scale;
       const y = centerY - vector.y * scale;
 
       ctx.strokeStyle = colors[index % colors.length];
-      ctx.lineWidth = index === vectors.length ? 4 : 3;
-      ctx.setLineDash(index === vectors.length ? [5, 5] : []);
+      ctx.lineWidth = 3;
+      ctx.setLineDash([]);
       
       ctx.beginPath();
       ctx.moveTo(centerX, centerY);
@@ -206,16 +216,58 @@ const VectorOperations: React.FC = () => {
       ctx.fillText(vector.label, x + 5, y - 5);
     });
 
+    // Draw result vector (only for vector operations, not scalar results)
+    if (result && operation !== 'dot') {
+      const x = centerX + result.x * scale;
+      const y = centerY - result.y * scale;
+
+      ctx.strokeStyle = '#ff6b6b';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([5, 5]);
+      
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      // Draw arrowhead for result
+      const angle = Math.atan2(y - centerY, x - centerX);
+      const arrowLength = 12;
+      const arrowAngle = Math.PI / 6;
+
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(
+        x - arrowLength * Math.cos(angle - arrowAngle),
+        y - arrowLength * Math.sin(angle - arrowAngle)
+      );
+      ctx.moveTo(x, y);
+      ctx.lineTo(
+        x - arrowLength * Math.cos(angle + arrowAngle),
+        y - arrowLength * Math.sin(angle + arrowAngle)
+      );
+      ctx.stroke();
+
+      // Draw result label
+      ctx.fillStyle = '#ff6b6b';
+      ctx.font = 'bold 16px Arial';
+      ctx.fillText(result.label, x + 10, y - 10);
+    }
+
     ctx.setLineDash([]);
   };
 
+  // Calculate operation when dependencies change
+  useEffect(() => {
+    if (vectors.length >= 2) {
+      calculateOperation();
+    }
+  }, [vectors, scalar, operation, show3D]);
+
+  // Redraw canvas when vectors or result change
   useEffect(() => {
     drawVectors();
-  }, [vectors, result, show3D]);
-
-  useEffect(() => {
-    calculateOperation();
-  }, [vectors, scalar, operation, show3D]);
+  }, [vectors, result, show3D, operation]);
 
   return (
     <div className="vector-operations">
@@ -254,12 +306,6 @@ const VectorOperations: React.FC = () => {
                 k * v = (k * x, k * y{show3D ? ', k * z' : ''})
               </div>
               <p><strong>Ejemplo:</strong> Si v = (3, 4) y k = 2, entonces 2 * v = (2*3, 2*4) = (6, 8)</p>
-              <p><strong>Propiedades:</strong></p>
-              <ul>
-                <li>Si k mayor que 1: el vector se alarga</li>
-                <li>Si 0 menor que k menor que 1: el vector se acorta</li>
-                <li>Si k menor que 0: el vector cambia de dirección</li>
-              </ul>
             </div>
 
             <div className="operation-card">
@@ -269,13 +315,6 @@ const VectorOperations: React.FC = () => {
                 v1 • v2 = x1 * x2 + y1 * y2{show3D ? ' + z1 * z2' : ''}
               </div>
               <p><strong>Ejemplo:</strong> Si v1 = (3, 4) y v2 = (1, 2), entonces v1 • v2 = 3*1 + 4*2 = 3 + 8 = 11</p>
-              <p><strong>Propiedades:</strong></p>
-              <ul>
-                <li>v1 • v2 = v2 • v1 (conmutativo)</li>
-                <li>v1 • (v2 + v3) = v1 • v2 + v1 • v3 (distributivo)</li>
-                <li>k(v1 • v2) = (kv1) • v2 = v1 • (kv2)</li>
-              </ul>
-              <p>También se usa para calcular el ángulo entre vectores: cos(θ) = (v1 • v2) / (|v1| * |v2|)</p>
             </div>
 
             <div className="operation-card">
@@ -290,12 +329,6 @@ const VectorOperations: React.FC = () => {
                   v1 × v2 = x1y2 - y1x2 (magnitud del vector perpendicular)
                 </div>
               )}
-              <p><strong>Propiedades:</strong></p>
-              <ul>
-                <li>La magnitud es |v1| * |v2| * sin(θ)</li>
-                <li>v1 × v2 = -(v2 × v1) (no es conmutativo)</li>
-                <li>v1 × (v2 + v3) = v1 × v2 + v1 × v3 (distributivo)</li>
-              </ul>
             </div>
           </div>
         </div>

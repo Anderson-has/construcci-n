@@ -15,14 +15,15 @@ const VectorExplanation: React.FC<VectorExplanationProps> = ({ onComplete, onBac
       id: 1,
       title: "🎯 ¿Qué es un Vector?",
       content: {
-        definition: "Un vector es una cantidad que tiene tanto magnitud (tamaño) como dirección.",
+        definition: "Un vector se define como un segmento orientado que representa una magnitud física o matemática que no solo depende del valor numérico (como un número escalar), sino también de hacia dónde y en qué dirección actúa.",
         characteristics: [
           "Tiene un punto inicial (origen)",
           "Tiene un punto final (destino)", 
           "Tiene una dirección específica",
-          "Tiene una magnitud (longitud)"
+          "Tiene una magnitud (longitud)",
+          "Se representa como v⃗ = (x, y) donde x y y son sus componentes"
         ],
-        example: "Si caminas 5 metros hacia el norte, el vector sería: magnitud = 5m, dirección = norte",
+        example: "En física, una fuerza, una velocidad o una aceleración son vectores, porque no solo importa cuánto valen, sino hacia dónde se aplican. En el plano cartesiano, un vector puede representarse como v⃗ = (x, y) donde x y y son sus componentes en los ejes.",
         visual: "➡️ (flecha que apunta hacia la derecha)"
       }
     },
